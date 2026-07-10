@@ -22,6 +22,7 @@ function makeRestaurant(overrides: Partial<RestaurantWithStatus> = {}): Restaura
     cuisines: null,
     priceRange: 2,
     phone: null,
+    whatsapp: null,
     address: "Via Roma 1",
     latitude: 42.35,
     longitude: 14.40,

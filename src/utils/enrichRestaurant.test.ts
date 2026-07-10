@@ -27,6 +27,7 @@ function makeRestaurant(overrides: Partial<RestaurantRow> = {}): RestaurantRow {
     cuisines: null,
     priceRange: 2,
     phone: null,
+    whatsapp: null,
     address: "Via Roma 1",
     latitude: null,
     longitude: null,

@@ -25,6 +25,7 @@ export type EventFormInitialData = {
   timeEnd: string | null;
   address: string;
   phone: string | null;
+  whatsapp: string | null;
   latitude: number | null;
   longitude: number | null;
   price: number | null;
@@ -61,6 +62,7 @@ export function useEventForm(initial?: EventFormInitialData, onSuccess?: () => v
       timeEnd: initial?.timeEnd ?? "",
       address: initial?.address ?? "",
       phone: initial?.phone ?? "",
+      whatsapp: initial?.whatsapp ?? "",
       latitude: initial?.latitude ?? null,
       longitude: initial?.longitude ?? null,
       price: initial?.price ?? null,

@@ -62,6 +62,11 @@ export const eventFieldsSchema = {
     .nullable()
     .default(null)
     .describe("Contact phone number"),
+  whatsapp: z
+    .string()
+    .nullable()
+    .default(null)
+    .describe("Contact WhatsApp number"),
   latitude: z
     .number()
     .nullable()
@@ -100,6 +105,7 @@ const EVENT_COLUMNS = [
   "time_end",
   "address",
   "phone",
+  "whatsapp",
   "latitude",
   "longitude",
   "category",
@@ -124,6 +130,7 @@ function toEventValuesRow(event: EventInput): string {
     toSQLValue(event.timeEnd),
     toSQLValue(event.address),
     toSQLValue(event.phone),
+    toSQLValue(event.whatsapp),
     toSQLValue(event.latitude),
     toSQLValue(event.longitude),
     toSQLValue(event.category),

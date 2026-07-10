@@ -69,6 +69,7 @@ export async function PUT({ locals, params, request }: APIContext): Promise<Resp
   if (body.description !== undefined) updates.description = body.description?.trim() || null;
   if (body.type !== undefined) updates.type = body.type.trim();
   if (body.phone !== undefined) updates.phone = body.phone?.trim() || null;
+  if (body.whatsapp !== undefined) updates.whatsapp = body.whatsapp?.trim() || null;
   if (body.address !== undefined) updates.address = body.address.trim();
   if (body.opening_hours !== undefined) updates.openingHours = body.opening_hours;
   if (body.store_url !== undefined) updates.storeUrl = body.store_url?.trim() || null;

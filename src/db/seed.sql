@@ -10,8 +10,8 @@ INSERT INTO users (id, email, name) VALUES
 -- ============================================================
 
 -- R1: Full data, menuUrl, 6 promotions (2 per type)
-INSERT INTO restaurants (name, description, type, price_range, phone, address, latitude, longitude, opening_hours, menu_url, owner_id) VALUES
-  ('Trattoria Da Mario', 'Cucina tradizionale abruzzese con vista sul porto. Specialita di pesce e piatti della tradizione preparati con ingredienti locali.', 'trattoria', 2, '+39 085 906 1234', 'Via Porto, 12, Ortona', 42.3541, 14.4037, '{"lunedi":null,"martedi":{"open":"12:00","close":"15:00","open2":"19:00","close2":"23:00"},"mercoledi":{"open":"12:00","close":"15:00","open2":"19:00","close2":"23:00"},"giovedi":{"open":"12:00","close":"15:00","open2":"19:00","close2":"23:00"},"venerdi":{"open":"12:00","close":"15:00","open2":"19:00","close2":"23:00"},"sabato":{"open":"12:00","close":"15:30","open2":"19:00","close2":"23:30"},"domenica":{"open":"12:00","close":"15:30","open2":null,"close2":null}}', 'https://trattoriadamario.it/menu', 'seed_user_001');
+INSERT INTO restaurants (name, description, type, price_range, phone, whatsapp, address, latitude, longitude, opening_hours, menu_url, owner_id) VALUES
+  ('Trattoria Da Mario', 'Cucina tradizionale abruzzese con vista sul porto. Specialita di pesce e piatti della tradizione preparati con ingredienti locali.', 'trattoria', 2, '+39 085 906 1234', '+39 085 906 1234', 'Via Porto, 12, Ortona', 42.3541, 14.4037, '{"lunedi":null,"martedi":{"open":"12:00","close":"15:00","open2":"19:00","close2":"23:00"},"mercoledi":{"open":"12:00","close":"15:00","open2":"19:00","close2":"23:00"},"giovedi":{"open":"12:00","close":"15:00","open2":"19:00","close2":"23:00"},"venerdi":{"open":"12:00","close":"15:00","open2":"19:00","close2":"23:00"},"sabato":{"open":"12:00","close":"15:30","open2":"19:00","close2":"23:30"},"domenica":{"open":"12:00","close":"15:30","open2":null,"close2":null}}', 'https://trattoriadamario.it/menu', 'seed_user_001');
 
 -- R2: Full data, 5 promotions (1 special, 2 deal, 2 news)
 INSERT INTO restaurants (name, description, type, price_range, phone, address, latitude, longitude, opening_hours, owner_id) VALUES
@@ -22,8 +22,8 @@ INSERT INTO restaurants (name, description, type, price_range, phone, address, l
   ('Bar Centrale', 'Colazioni, aperitivi, gelato artigianale e caffetteria nel cuore di Ortona', 'bar,gelateria', 1, '+39 085 906 9012', 'Piazza della Repubblica, 8, Ortona', 42.3548, 14.4025, '{"lunedi":{"open":"06:30","close":"21:00","open2":null,"close2":null},"martedi":{"open":"06:30","close":"21:00","open2":null,"close2":null},"mercoledi":{"open":"06:30","close":"21:00","open2":null,"close2":null},"giovedi":{"open":"06:30","close":"21:00","open2":null,"close2":null},"venerdi":{"open":"06:30","close":"22:00","open2":null,"close2":null},"sabato":{"open":"07:00","close":"22:00","open2":null,"close2":null},"domenica":{"open":"07:00","close":"13:00","open2":null,"close2":null}}', 'seed_user_001');
 
 -- R4: Full data, menuUrl, 3 promotions (1 per type)
-INSERT INTO restaurants (name, description, type, price_range, phone, address, latitude, longitude, opening_hours, menu_url, owner_id) VALUES
-  ('Ristorante La Terrazza', 'Pesce fresco e piatti di mare con terrazza panoramica sul golfo', 'ristorante', 3, '+39 085 906 3456', 'Via Orientale, 22, Ortona', 42.3535, 14.4045, '{"lunedi":null,"martedi":null,"mercoledi":{"open":"12:30","close":"14:30","open2":"19:30","close2":"22:30"},"giovedi":{"open":"12:30","close":"14:30","open2":"19:30","close2":"22:30"},"venerdi":{"open":"12:30","close":"14:30","open2":"19:30","close2":"23:00"},"sabato":{"open":"12:30","close":"15:00","open2":"19:30","close2":"23:00"},"domenica":{"open":"12:30","close":"15:00","open2":null,"close2":null}}', 'https://laterrazza.it/menu.pdf', 'seed_user_001');
+INSERT INTO restaurants (name, description, type, price_range, phone, whatsapp, address, latitude, longitude, opening_hours, menu_url, owner_id) VALUES
+  ('Ristorante La Terrazza', 'Pesce fresco e piatti di mare con terrazza panoramica sul golfo', 'ristorante', 3, '+39 085 906 3456', '+39 333 987 6543', 'Via Orientale, 22, Ortona', 42.3535, 14.4045, '{"lunedi":null,"martedi":null,"mercoledi":{"open":"12:30","close":"14:30","open2":"19:30","close2":"22:30"},"giovedi":{"open":"12:30","close":"14:30","open2":"19:30","close2":"22:30"},"venerdi":{"open":"12:30","close":"14:30","open2":"19:30","close2":"23:00"},"sabato":{"open":"12:30","close":"15:00","open2":"19:30","close2":"23:00"},"domenica":{"open":"12:30","close":"15:00","open2":null,"close2":null}}', 'https://laterrazza.it/menu.pdf', 'seed_user_001');
 
 -- R5: No phone, no menuUrl, 2 promotions (1 deal, 1 news)
 INSERT INTO restaurants (name, description, type, price_range, phone, address, latitude, longitude, opening_hours, owner_id) VALUES
@@ -92,8 +92,8 @@ INSERT INTO promotions (restaurant_id, type, title, description, price, date_sta
 -- ============================================================
 
 -- E1: Full data — multi-day, all fields, coordinates, phone, price, link, highlighted
-INSERT INTO events (title, description, date_start, date_end, time_start, time_end, address, phone, latitude, longitude, category, price, link, owner_id, highlighted) VALUES
-  ('Sagra del Pesce', 'La tradizionale sagra del pesce fritto con musica dal vivo e stand gastronomici lungo il porto. Ingresso libero per i bambini sotto i 10 anni.', date('now', '+2 days'), date('now', '+3 days'), '18:00', '23:00', 'Porto di Ortona', '+39 085 906 1111', 42.3538, 14.4042, 'cibo', 5.00, 'https://sagradelpesce.ortona.it', 'seed_user_001', 1);
+INSERT INTO events (title, description, date_start, date_end, time_start, time_end, address, phone, whatsapp, latitude, longitude, category, price, link, owner_id, highlighted) VALUES
+  ('Sagra del Pesce', 'La tradizionale sagra del pesce fritto con musica dal vivo e stand gastronomici lungo il porto. Ingresso libero per i bambini sotto i 10 anni.', date('now', '+2 days'), date('now', '+3 days'), '18:00', '23:00', 'Porto di Ortona', '+39 085 906 1111', '+39 085 906 1111', 42.3538, 14.4042, 'cibo', 5.00, 'https://sagradelpesce.ortona.it', 'seed_user_001', 1);
 
 -- E2: Full data — single day, times, coordinates, phone, no price, no link
 INSERT INTO events (title, description, date_start, date_end, time_start, time_end, address, phone, latitude, longitude, category, owner_id) VALUES

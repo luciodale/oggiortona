@@ -119,6 +119,7 @@ export function EventCard({ event, zipperCard = true, onCardClick, isAdmin, onTo
         <div className="flex items-center gap-3">
           <CardContactButtons
             phone={event.phone}
+            whatsapp={event.whatsapp}
             name={event.title}
             latitude={event.latitude}
             longitude={event.longitude}

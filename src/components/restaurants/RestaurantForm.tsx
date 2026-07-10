@@ -146,6 +146,13 @@ export function RestaurantForm({ restaurantId, initialData, onSuccess, onDirtyCh
       />
 
       <Input
+        label={t("common.whatsapp")}
+        type="tel"
+        placeholder={t("common.phonePlaceholder")}
+        {...form.register("whatsapp")}
+      />
+
+      <Input
         label={t("restaurants.menuLink")}
         type="url"
         placeholder="https://..."

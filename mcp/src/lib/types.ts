@@ -17,6 +17,7 @@ export type EventInput = {
     | "timeEnd"
     | "address"
     | "phone"
+    | "whatsapp"
     | "latitude"
     | "longitude"
     | "category"

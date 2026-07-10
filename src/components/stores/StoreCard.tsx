@@ -125,6 +125,7 @@ export function StoreCard({ store, isPinned, onTogglePin, zipperCard = true, onC
       <div className="flex items-end justify-between gap-2 px-4 pb-3.5 pt-3">
         <CardContactButtons
           phone={store.phone}
+          whatsapp={store.whatsapp}
           name={store.name}
           latitude={store.latitude}
           longitude={store.longitude}

@@ -65,6 +65,7 @@ export type RestaurantFormInitialData = {
   cuisines: Array<string>;
   priceRange: number;
   phone: string | null;
+  whatsapp: string | null;
   address: string;
   latitude: number | null;
   longitude: number | null;
@@ -87,6 +88,7 @@ export function useRestaurantForm(initial?: RestaurantFormInitialData, onSuccess
       cuisines: initial?.cuisines ?? [],
       priceRange: initial?.priceRange ?? 2,
       phone: initial?.phone ?? "",
+      whatsapp: initial?.whatsapp ?? "",
       address: initial?.address ?? "",
       latitude: initial?.latitude ?? null,
       longitude: initial?.longitude ?? null,

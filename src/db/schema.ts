@@ -24,6 +24,7 @@ export const restaurants = sqliteTable("restaurants", {
   cuisines: text("cuisines"), // comma-separated fixed list: e.g. 'pesce,pasta'
   priceRange: integer("price_range").notNull(),
   phone: text("phone"),
+  whatsapp: text("whatsapp"),
   address: text("address").notNull(),
   latitude: real("latitude"),
   longitude: real("longitude"),
@@ -107,6 +108,7 @@ export const stores = sqliteTable("stores", {
   description: text("description"),
   type: text("type").notNull(), // comma-separated: e.g. 'abbigliamento,elettronica'
   phone: text("phone"),
+  whatsapp: text("whatsapp"),
   address: text("address").notNull(),
   latitude: real("latitude"),
   longitude: real("longitude"),
@@ -178,6 +180,7 @@ export const events = sqliteTable("events", {
   timeEnd: text("time_end"),
   address: text("address").notNull(),
   phone: text("phone"),
+  whatsapp: text("whatsapp"),
   latitude: real("latitude"),
   longitude: real("longitude"),
   category: text("category").notNull(),

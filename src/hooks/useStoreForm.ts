@@ -63,6 +63,7 @@ export type StoreFormInitialData = {
   description: string | null;
   types: Array<string>;
   phone: string | null;
+  whatsapp: string | null;
   address: string;
   latitude: number | null;
   longitude: number | null;
@@ -83,6 +84,7 @@ export function useStoreForm(initial?: StoreFormInitialData, onSuccess?: () => v
       description: initial?.description ?? "",
       type: initial?.types.join(", ") ?? "",
       phone: initial?.phone ?? "",
+      whatsapp: initial?.whatsapp ?? "",
       address: initial?.address ?? "",
       latitude: initial?.latitude ?? null,
       longitude: initial?.longitude ?? null,

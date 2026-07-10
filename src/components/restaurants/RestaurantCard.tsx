@@ -151,6 +151,7 @@ export function RestaurantCard({ restaurant, isPinned, onTogglePin, zipperCard =
       <div className="flex items-end justify-between gap-2 px-4 pb-3.5 pt-3">
         <CardContactButtons
           phone={restaurant.phone}
+          whatsapp={restaurant.whatsapp}
           name={restaurant.name}
           latitude={restaurant.latitude}
           longitude={restaurant.longitude}

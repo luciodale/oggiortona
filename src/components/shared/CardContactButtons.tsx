@@ -6,21 +6,22 @@ import { IconBubble } from "./IconBubble";
 
 type CardContactButtonsProps = {
   phone: string | null;
+  whatsapp: string | null;
   name: string;
   latitude: number | null;
   longitude: number | null;
 };
 
-export function CardContactButtons({ phone, name, latitude, longitude }: CardContactButtonsProps) {
+export function CardContactButtons({ phone, whatsapp, name, latitude, longitude }: CardContactButtonsProps) {
   const { t } = useLocale();
 
   const hasCoordinates = latitude != null && longitude != null;
 
   return (
     <div className="flex shrink-0 items-center gap-1.5">
-      {phone && (
+      {whatsapp && (
         <IconBubble
-          href={`https://wa.me/${phone.replace(/[\s\-+()]/g, "")}?text=${encodeURIComponent(t("aria.whatsappMessage"))}`}
+          href={`https://wa.me/${whatsapp.replace(/[\s\-+()]/g, "")}?text=${encodeURIComponent(t("aria.whatsappMessage"))}`}
           label={t("aria.whatsappFor", { name })}
           external
         >

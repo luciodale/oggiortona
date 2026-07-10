@@ -57,6 +57,7 @@ export async function POST({ locals, request }: APIContext): Promise<Response> {
     description: body.description?.trim() || null,
     type: body.type.trim(),
     phone: body.phone?.trim() || null,
+    whatsapp: body.whatsapp?.trim() || null,
     address: body.address.trim(),
     latitude: body.latitude ?? null,
     longitude: body.longitude ?? null,

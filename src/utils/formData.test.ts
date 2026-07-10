@@ -22,6 +22,7 @@ function makeRestaurantRow(overrides: Partial<RestaurantRow> = {}): RestaurantRo
     cuisines: null,
     priceRange: 2,
     phone: "+39 085 906 1234",
+    whatsapp: "+39 333 111 2222",
     address: "Via Roma 1, 66026 Ortona CH",
     latitude: 42.35,
     longitude: 14.40,
@@ -44,6 +45,7 @@ function makeStoreRow(overrides: Partial<StoreRow> = {}): StoreRow {
     description: "A test shop",
     type: "abbigliamento,accessori",
     phone: "+39 085 906 1234",
+    whatsapp: "+39 333 111 2222",
     address: "Via Roma 1, 66026 Ortona CH",
     latitude: 42.35,
     longitude: 14.40,
@@ -70,6 +72,7 @@ function makeEventRow(overrides: Partial<EventRow> = {}): EventRow {
     timeEnd: "23:00",
     address: "Piazza della Repubblica, Ortona",
     phone: "+39 085 906 5678",
+    whatsapp: "+39 366 000 1111",
     latitude: 42.35,
     longitude: 14.40,
     category: "cibo,festa",
@@ -99,6 +102,7 @@ describe("restaurantToFormData", () => {
     expect(result.cuisines).toEqual([]);
     expect(result.priceRange).toBe(2);
     expect(result.phone).toBe("+39 085 906 1234");
+    expect(result.whatsapp).toBe("+39 333 111 2222");
     expect(result.address).toBe("Via Roma 1, 66026 Ortona CH");
     expect(result.latitude).toBe(42.35);
     expect(result.longitude).toBe(14.40);
@@ -136,6 +140,7 @@ describe("restaurantToFormData", () => {
     const row = makeRestaurantRow({
       description: null,
       phone: null,
+      whatsapp: null,
       latitude: null,
       longitude: null,
       menuUrl: null,
@@ -144,6 +149,7 @@ describe("restaurantToFormData", () => {
 
     expect(result.description).toBeNull();
     expect(result.phone).toBeNull();
+    expect(result.whatsapp).toBeNull();
     expect(result.latitude).toBeNull();
     expect(result.longitude).toBeNull();
     expect(result.menuUrl).toBeNull();
@@ -159,6 +165,7 @@ describe("storeToFormData", () => {
     expect(result.description).toBe("A test shop");
     expect(result.types).toEqual(["abbigliamento", "accessori"]);
     expect(result.phone).toBe("+39 085 906 1234");
+    expect(result.whatsapp).toBe("+39 333 111 2222");
     expect(result.address).toBe("Via Roma 1, 66026 Ortona CH");
     expect(result.latitude).toBe(42.35);
     expect(result.longitude).toBe(14.40);
@@ -182,6 +189,7 @@ describe("storeToFormData", () => {
     const row = makeStoreRow({
       description: null,
       phone: null,
+      whatsapp: null,
       latitude: null,
       longitude: null,
       storeUrl: null,
@@ -190,6 +198,7 @@ describe("storeToFormData", () => {
 
     expect(result.description).toBeNull();
     expect(result.phone).toBeNull();
+    expect(result.whatsapp).toBeNull();
     expect(result.latitude).toBeNull();
     expect(result.longitude).toBeNull();
     expect(result.storeUrl).toBeNull();
@@ -210,6 +219,7 @@ function makeEventFormValues(
     timeEnd: "23:00",
     address: "Piazza della Repubblica, Ortona",
     phone: "+39 085 906 5678",
+    whatsapp: "+39 366 000 1111",
     latitude: 42.35,
     longitude: 14.40,
     price: 10,
@@ -252,6 +262,7 @@ function makeRestaurantFormValues(
     cuisines: [],
     priceRange: 2,
     phone: "+39 085 906 1234",
+    whatsapp: "+39 333 111 2222",
     address: "Via Roma 1, 66026 Ortona CH",
     latitude: 42.35,
     longitude: 14.40,
@@ -283,6 +294,7 @@ describe("eventToFormData", () => {
     expect(result.timeEnd).toBe("23:00");
     expect(result.address).toBe("Piazza della Repubblica, Ortona");
     expect(result.phone).toBe("+39 085 906 5678");
+    expect(result.whatsapp).toBe("+39 366 000 1111");
     expect(result.latitude).toBe(42.35);
     expect(result.longitude).toBe(14.40);
     expect(result.price).toBe(10);
@@ -305,6 +317,7 @@ describe("eventToFormData", () => {
       timeStart: null,
       timeEnd: null,
       phone: null,
+      whatsapp: null,
       latitude: null,
       longitude: null,
       price: null,
@@ -317,6 +330,7 @@ describe("eventToFormData", () => {
     expect(result.timeStart).toBeNull();
     expect(result.timeEnd).toBeNull();
     expect(result.phone).toBeNull();
+    expect(result.whatsapp).toBeNull();
     expect(result.latitude).toBeNull();
     expect(result.longitude).toBeNull();
     expect(result.price).toBeNull();
@@ -338,6 +352,7 @@ describe("buildEventPayload", () => {
       time_end: "23:00",
       address: "Piazza della Repubblica, Ortona",
       phone: "+39 085 906 5678",
+      whatsapp: "+39 366 000 1111",
       latitude: 42.35,
       longitude: 14.40,
       price: 10,
@@ -369,6 +384,7 @@ describe("buildEventPayload", () => {
         timeStart: "",
         timeEnd: "",
         phone: "",
+        whatsapp: "",
         price: null,
         link: "",
         restaurantId: null,
@@ -380,6 +396,7 @@ describe("buildEventPayload", () => {
     expect(payload.time_start).toBeNull();
     expect(payload.time_end).toBeNull();
     expect(payload.phone).toBeNull();
+    expect(payload.whatsapp).toBeNull();
     expect(payload.price).toBeNull();
     expect(payload.link).toBeNull();
     expect(payload.restaurant_id).toBeNull();
@@ -394,6 +411,7 @@ describe("buildEventPayload", () => {
     expect(serialized.time_start).toBeNull();
     expect(serialized.time_end).toBeNull();
     expect(serialized.phone).toBeNull();
+    expect(serialized.whatsapp).toBeNull();
     expect(serialized.price).toBeNull();
     expect(serialized.link).toBeNull();
     expect(serialized.restaurant_id).toBeNull();
@@ -433,6 +451,7 @@ describe("buildRestaurantPayload", () => {
     expect(payload.type).toBe("ristorante,pizzeria");
     expect(payload.price_range).toBe(2);
     expect(payload.phone).toBe("+39 085 906 1234");
+    expect(payload.whatsapp).toBe("+39 333 111 2222");
     expect(payload.address).toBe("Via Roma 1, 66026 Ortona CH");
     expect(payload.latitude).toBe(42.35);
     expect(payload.longitude).toBe(14.40);
@@ -492,12 +511,14 @@ describe("buildRestaurantPayload", () => {
       makeRestaurantFormValues({
         description: "",
         phone: "",
+        whatsapp: "",
         menuUrl: "",
       }),
     );
 
     expect(payload.description).toBeNull();
     expect(payload.phone).toBeNull();
+    expect(payload.whatsapp).toBeNull();
     expect(payload.menu_url).toBeNull();
 
     const serialized = JSON.parse(JSON.stringify(payload)) as Record<
@@ -506,6 +527,7 @@ describe("buildRestaurantPayload", () => {
     >;
     expect(serialized.description).toBeNull();
     expect(serialized.phone).toBeNull();
+    expect(serialized.whatsapp).toBeNull();
     expect(serialized.menu_url).toBeNull();
     expect("menu_url" in serialized).toBe(true);
   });

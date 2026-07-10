@@ -163,6 +163,14 @@ export function EventForm({ eventId, initialData, onSuccess, onDirtyChange }: Ev
       />
 
       <Input
+        label={t("common.whatsapp")}
+        type="tel"
+        placeholder={t("common.phonePlaceholder")}
+        error={form.formState.errors.whatsapp?.message}
+        {...form.register("whatsapp")}
+      />
+
+      <Input
         label={t("events.priceEur")}
         type="number"
         step="0.01"

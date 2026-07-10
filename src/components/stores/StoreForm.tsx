@@ -88,6 +88,13 @@ export function StoreForm({ storeId, initialData, onSuccess, onDirtyChange }: St
       />
 
       <Input
+        label={t("common.whatsapp")}
+        type="tel"
+        placeholder={t("common.phonePlaceholder")}
+        {...form.register("whatsapp")}
+      />
+
+      <Input
         label={t("stores.storeLink")}
         type="url"
         placeholder="https://..."

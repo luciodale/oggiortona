@@ -99,9 +99,9 @@ export function EventDetailBody({ event }: EventDetailBodyProps) {
       </div>
 
       <div className="mt-5 flex gap-2">
-        {event.phone && (
+        {event.whatsapp && (
           <ActionLink
-            href={`https://wa.me/${event.phone.replace(/[\s\-+()]/g, "")}?text=${encodeURIComponent(t("aria.whatsappMessage"))}`}
+            href={`https://wa.me/${event.whatsapp.replace(/[\s\-+()]/g, "")}?text=${encodeURIComponent(t("aria.whatsappMessage"))}`}
             label={t("common.whatsapp")}
             color="bg-[#25D366] text-white hover:bg-[#1FAD55]"
             external
