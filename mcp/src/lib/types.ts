@@ -6,7 +6,7 @@ export type D1Target = "local" | "remote";
 type EventInsert = InferInsertModel<typeof events>;
 
 // Derived from Drizzle schema. Only user-facing fields for MCP inserts.
-// link is required here (nullable in schema, but mandatory for AI-scraped events).
+// link is optional (nullable in schema); events without a source can be inserted.
 export type EventInput = {
   [K in
     | "title"
@@ -20,8 +20,9 @@ export type EventInput = {
     | "latitude"
     | "longitude"
     | "category"
-    | "price"]-?: EventInsert[K];
-} & { link: string };
+    | "price"
+    | "link"]-?: EventInsert[K];
+};
 
 // Raw SQL query result shape (snake_case column names from D1).
 // Must match the SELECT in get-recent-events.ts.

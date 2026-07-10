@@ -85,7 +85,9 @@ export const eventFieldsSchema = {
   link: z
     .string()
     .min(1)
-    .describe("Source URL (mandatory for AI-inserted events)"),
+    .nullable()
+    .default(null)
+    .describe("Source URL (optional)"),
 };
 
 // SQL column order must match toEventValuesRow

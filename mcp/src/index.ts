@@ -23,7 +23,7 @@ server.registerTool("get_recent_events", {
 
 server.registerTool("insert_events", {
   description:
-    "Batch insert events in a single query. Events are created with active=0, approved=0 (admin must approve). Link is mandatory. Max 20 events per call.",
+    "Batch insert events in a single query. Events are created with active=0, approved=0 (admin must approve). Link is optional. Max 20 events per call.",
   inputSchema: insertEventsSchema,
 }, insertEvents);
 

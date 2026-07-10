@@ -73,7 +73,7 @@ You MUST insert at least 10 new events per session. This is non-negotiable. If a
 - Address should be a specific place in Ortona (not just "Ortona")
 - Description in Italian, max 500 characters
 - Title in Italian
-- link is mandatory — use the source URL where you found the event
+- link is optional — set the source URL where you found the event when available, otherwise leave it null
 - Do NOT set latitude/longitude unless you have precise, verified coordinates — approximate or guessed values cause incorrect map pins
 - If the specific address is unknown, default to "Ortona"
 - If price is not mentioned, leave it null (do not guess)
