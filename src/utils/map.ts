@@ -28,11 +28,10 @@ export type MapPin = {
 export const ORTONA_CENTER: [number, number] = [42.3548, 14.4030];
 export const DEFAULT_ZOOM = 15;
 // CARTO basemaps require an API key on every tile request since 2026-12-01.
-const CARTO_KEY_QUERY = import.meta.env.PUBLIC_CARTO_API_KEY
-  ? `?key=${encodeURIComponent(import.meta.env.PUBLIC_CARTO_API_KEY)}`
-  : "";
-export const TILE_URL_LIGHT = `https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png${CARTO_KEY_QUERY}`;
-export const TILE_URL_DARK = `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png${CARTO_KEY_QUERY}`;
+// Public by design: it ships in every tile URL and is referer locked to oggiaortona.com.
+const CARTO_API_KEY = "cb1_5kdg_1_385b7d9b1a64e44772d1b242";
+export const TILE_URL_LIGHT = `https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=${CARTO_API_KEY}`;
+export const TILE_URL_DARK = `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${CARTO_API_KEY}`;
 
 export function getTileUrl() {
   if (typeof document !== "undefined" && document.documentElement.classList.contains("dark")) {
