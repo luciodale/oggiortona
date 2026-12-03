@@ -10,7 +10,12 @@ type Env = {
   CRON_SECRET: string;
 };
 
-type Runtime = import("@astrojs/cloudflare").Runtime<Env>;
+// Interface required: declaration merging with Vite's ImportMetaEnv.
+interface ImportMetaEnv {
+  readonly PUBLIC_CARTO_API_KEY?: string;
+}
+
+type Runtime =import("@astrojs/cloudflare").Runtime<Env>;
 
 declare namespace App {
   interface Locals extends Runtime {
