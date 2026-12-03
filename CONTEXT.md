@@ -64,7 +64,6 @@ Fully implemented MVP:
 
 - PWA icons (192px, 512px) — placeholder favicon only
 - Push notifications
-- Domain purchase (oggiortona.com is available)
 - Cloudflare D1 production database creation
 - Real restaurant data for Ortona
 - Admin interface for managing restaurants/events

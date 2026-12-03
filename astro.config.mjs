@@ -8,7 +8,7 @@ import cloudflare from "@astrojs/cloudflare";
 import clerk from "@clerk/astro";
 
 export default defineConfig({
-  site: "https://oggiortona.com",
+  site: "https://oggiaortona.com",
   integrations: [
     sitemap(),
     react(),

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://oggiortona.com/sitemap-index.xml
+Sitemap: https://oggiaortona.com/sitemap-index.xml
